@@ -1,5 +1,5 @@
 sequenceDiagram
-    Ontvanger->>+Verzender: POLL-verzoek (HTTP GET)
-    Verzender->>-Ontvanger: Metadata
-    Ontvanger->>+Verzender: Bestandverzoek (HTTP GET)
-    Verzender->>-Ontvanger: Groot bericht
+    Ontvanger->>+Verzender: POLL-verzoek (Digikoppeling)
+    Verzender->>-Ontvanger: Metadata (leeg als er niets klaarstaat)
+    Ontvanger->>+Verzender: Bestandsverzoek (HTTP GET)
+    Verzender->>-Ontvanger: Groot bestand

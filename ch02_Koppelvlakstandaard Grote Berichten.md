@@ -17,14 +17,16 @@ volgende aanpak wordt dan gehanteerd:
     cetera.
 
 - De verzender stelt metadata samen over het grote bestand en deelt deze
-    metadata in een Digikoppeling-bericht [in een zgn. stuurbericht].
+    metadata in een Digikoppeling-bericht: bij de PULL- en PUSH-principes op
+    eigen initiatief (in een zgn. stuurbericht), bij het POLL-principe als
+    antwoord op een verzoek van de ontvanger.
 
-- Uitwisseling van het grote bestand vindt plaats via een PULL of een PUSH
-    principe.   
-    Bij Het PULL principe biedt de verzender het groot bestand aan via een Grote
+- Uitwisseling van het grote bestand vindt plaats via een PULL, een PUSH of
+    een POLL principe.   
+    Bij het PULL en POLL principe biedt de verzender het groot bestand aan via een Grote
     Berichten File service aan de ontvanger.  
     Bij het PUSH principe stuurt de verzender het groot bestand naar de Grote
-    Berichten File service van de ontvanger
+    Berichten File service van de ontvanger.
 
 - De bestandsoverdracht is niet “betrouwbaar”; hiervoor dient de ontvanger
     aanvullende maatregelen te implementeren (retry-mechanisme,
@@ -38,13 +40,6 @@ inhoudelijke informatie die al nodig is bij de verwerking van het bericht.
 Dit document beschrijft welke gegevens er in de metadata opgenomen moeten worden
 en hoe het HTTP 1.1 protocol gebruikt moet worden voor de overdracht van het
 grote bestand.
-
-## Nieuw in deze versie
-
-In deze versie wordt de Digikoppeling Grote Berichten PUSH variant
-geïntroduceerd, naast de reeds bestaande PULL variant. We hebben ervoor gekozen
-de beschrijving van de PULL variant te integreren in de bestaande PUSH versie,
-omdat de voorwaarden en regels voor beide richtingen vrijwel identiek zijn.
 
 ## Verzenden van Grote Berichten
 
@@ -92,25 +87,32 @@ in meerdere delen gesplitst als dit wenselijk is.
 ### Poll Principe
 
 Het principe is dat de verzender het grote bestand aanbiedt via een Grote
-Berichten File Service. Op een generiek endpoint bij de verzender kan de ontvanger
-actief en periodiek bekijken of er een bestand klaarstaat.
+Berichten File Service, maar dat de ontvanger het initiatief neemt tot de
+uitwisseling van de metadata: de ontvanger vraagt periodiek bij een POLL-service
+van de verzender op of er grote bestanden voor hem klaarstaan.
 
-Indien er een bestand klaarstaat zal de endpoint antwoorden met metadata identiek aan het stuurbericht bij de bovenstaande principes.
-Vervolgens haalt de ontvanger het bestand op door middel van de reguliere PULL-methode.
+Het POLL-verzoek en het antwoord met de metadata worden, net als het
+stuurbericht bij de bovenstaande principes, uitgewisseld via een Digikoppeling
+koppelvlak. Het ophalen van het grote bestand verloopt vervolgens identiek aan
+het PULL principe, zoals beschreven in hoofdstuk [[[#bestandsoverdracht]]].
 
 <figure>
    <div class="mermaid" data-figure-name="poll.mermaid">
    </div>
-   <figcaption>Uitwisseling groot bestand via Grote Berichten file service van de verzender</figcaption>
+   <figcaption>Uitwisseling groot bestand via een POLL-service van de verzender</figcaption>
 </figure>
 
 In bovenstaand figuur is dit grafisch weergegeven.
 
-- Stap 1: De ontvanger vraagt naar bestandbeschikbaarheid bij het POLL-endpoint van de verzender.
-- Stap 2: De verzender verstuurt het bericht met de meta-data van het bestand,
-bijvoorbeeld naam, locatie, grootte etc.
-Indien er geen bestand gereedstaat is het antwoord leeg.
-- Stap 3: De ontvanger vraagt naar het bestand bij het endpoint uit de metadata.
+- Stap 1: De ontvanger vraagt bij de POLL-service van de verzender op of er
+grote bestanden voor hem klaarstaan.
+
+- Stap 2: De verzender antwoordt met de meta-data van de klaarstaande bestanden,
+bijvoorbeeld naam, locatie, grootte etc. Staat er geen bestand klaar, dan bevat
+het antwoord geen metadata.
+
+- Stap 3: De ontvanger haalt het bestand op bij de URL uit de meta-data.
+
 - Stap 4: De verzender verstuurt het bestand.
 
 ## Gebruiksvoorwaarden
