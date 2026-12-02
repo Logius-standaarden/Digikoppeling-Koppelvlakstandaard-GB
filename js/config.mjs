@@ -3,12 +3,17 @@ import { generateMermaidFigures } from "https://logius-standaarden.github.io/pub
 
 loadRespecWithConfiguration({
   authors: [ { 
-        "name" : "Pieter Hering",
-        "url" : "https://logius.nl/standaarden"
-      } ],
+    "name" : "Pieter Hering",
+    "company" : "Logius",
+    "url" : "https://logius.nl"
+  } ],
   editors: [ 
       { 
         "name" : "Peter Haasnoot",
+        "url" : "https://logius.nl"
+      },
+      { 
+        "name" : "Alexander Green",
         "url" : "https://logius.nl"
       }
     ],
