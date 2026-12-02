@@ -1,4 +1,5 @@
 import { loadRespecWithConfiguration } from "https://logius-standaarden.github.io/publicatie/respec/organisation-config.mjs";
+import { generateMermaidFigures } from "https://logius-standaarden.github.io/publicatie/respec/plugins/mermaid.mjs";
 
 loadRespecWithConfiguration({
   authors: [ { 
@@ -7,25 +8,27 @@ loadRespecWithConfiguration({
     "url" : "https://logius.nl"
   } ],
   editors: [ 
-    {
-      "name" : "Peter Haasnoot",
-      "company" : "Logius",
-      "url" : "https://logius.nl"
-    },
-    {
-      "name" : "Pieter Hering",
-      "company" : "Logius",
-      "url" : "https://logius.nl"
-    }
-  ],
+      { 
+        "name" : "Peter Haasnoot",
+        "url" : "https://logius.nl"
+      },
+      { 
+        "name" : "Alexander Green",
+        "url" : "https://logius.nl"
+      }
+    ],
   github: "https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB",
-  previousPublishDate: "2020-09-09",
-  previousPublishVersion: "3.8",
+  previousPublishDate: "2022-04-11",
+  previousPublishVersion: "3.8.1",
   pubDomain: "dk",
   pubSubDomain: "gb",
-  publishDate: "2022-04-11",
-  publishVersion: "3.8.1",
+  publishDate: "2026-09-09",
+  publishVersion: "3.9",
   shortName: "gb",
   specStatus: "WV",
-  specType: "ST"
+  specType: "ST",
+
+  postProcess: [
+    generateMermaidFigures
+  ],
 });
