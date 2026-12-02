@@ -22,10 +22,10 @@ loadRespecWithConfiguration({
   previousPublishVersion: "3.8.1",
   pubDomain: "dk",
   pubSubDomain: "gb",
-  publishDate: "2026-09-09",
+  publishDate: "2026-12-10",
   publishVersion: "3.9",
   shortName: "gb",
-  specStatus: "WV",
+  specStatus: "CV",
   specType: "ST",
 
   postProcess: [
